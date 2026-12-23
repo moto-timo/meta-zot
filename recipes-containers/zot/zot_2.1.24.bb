@@ -5,7 +5,7 @@ BUGTRACKER = "https://github.com/project-zot/zot/issues"
 SECTION = "network"
 
 # zot and zui are Apache-2.0, the others are for the npm packages in zui.tgz.
-LICENSE = "Apache-2.0 & 0BSD & BSD-3-Clause & ISC & MIT"
+LICENSE = "Apache-2.0 AND 0BSD AND BSD-3-Clause AND ISC AND MIT"
 LIC_FILES_CHKSUM = "\
     file://src/${GO_IMPORT}/LICENSE;md5=10e0642f45b2526b1de0e852b1764336 \
     file://src/${GO_IMPORT}/NOTICE;md5=a981154e3876a4a3e2643a35eed8b8f8 \
