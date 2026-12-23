@@ -42,19 +42,9 @@ inherit go-mod go-mod-update-modules systemd useradd
 # NVD uses zotregistry, the CVE List uses project-zot.
 CVE_PRODUCT = "zotregistry:zot project-zot:zot"
 
-# The modules are linked into the binaries, so name them in the SBOM for
-# vulnerability scanners. Newer oe-core does this for gomod:// in create-spdx.
-def zot_module_purls(d):
-    from urllib.parse import quote
-    purls = []
-    for uri in d.getVar("SRC_URI").split():
-        if uri.startswith("gomod://"):
-            _, host, path, _, _, parm = bb.fetch2.decodeurl(uri)
-            if parm.get("mod") != "1":
-                purls.append("pkg:golang/%s@%s" % (quote(host + path), quote(parm["version"], safe="")))
-    return " ".join(purls)
-
-SPDX_PACKAGE_URLS:append = " ${@zot_module_purls(d)} ${ZUI_NPM_PURLS}"
+# create-spdx adds the gomod:// modules to the SBOM, but does not know what is
+# in the prebuilt UI.
+SPDX_PACKAGE_URLS:append = " ${ZUI_NPM_PURLS}"
 
 # The Makefile default for EXTENSIONS. Set through GOFLAGS so that
 # do_update_modules resolves the same packages as do_compile.
