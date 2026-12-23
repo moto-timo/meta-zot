@@ -21,6 +21,15 @@ The default configuration listens on 127.0.0.1:8080 without authentication.
 Set up authentication and TLS in `/etc/zot/config.json` before you open it to
 the network.
 
+To run the runtime test in QEMU:
+
+    bitbake-config-build enable-fragment zot/testimage
+    bitbake core-image-minimal
+    bitbake -c testimage core-image-minimal
+
+The fragment allows root login without a password, so do not use it for a
+product image.
+
 Upgrading zot
 -------------
 
