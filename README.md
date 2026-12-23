@@ -9,8 +9,8 @@ Go toolchain is not allowed to update itself.
 Dependencies
 ------------
 
-- openembedded-core, branch: wrynose
-- meta-lts-mixins, branch: wrynose/go (zot needs Go 1.27)
+- openembedded-core, branch: scarthgap
+- meta-lts-mixins, branch: scarthgap/go (zot needs Go 1.27)
 
 Usage
 -----
@@ -21,29 +21,28 @@ The default configuration listens on 127.0.0.1:8080 without authentication.
 Set up authentication and TLS in `/etc/zot/config.json` before you open it to
 the network.
 
-To run the runtime test in QEMU:
+To run the runtime test in QEMU, add this to `local.conf`. It allows root login
+without a password, so do not use it for a product image.
 
-    bitbake-config-build enable-fragment zot/testimage
-    bitbake core-image-minimal
-    bitbake -c testimage core-image-minimal
+    IMAGE_INSTALL:append:pn-core-image-minimal = " zot zli curl"
+    EXTRA_IMAGE_FEATURES += "allow-empty-password empty-root-password allow-root-login ssh-server-dropbear"
+    IMAGE_CLASSES += "testimage"
+    TEST_SUITES:pn-core-image-minimal = "ping ssh zot"
+    TEST_RUNQEMUPARAMS = "slirp"
 
-The fragment allows root login without a password, so do not use it for a
-product image.
+Then run `bitbake core-image-minimal` and `bitbake -c testimage core-image-minimal`.
 
-Upgrading zot
--------------
+Differences from the wrynose branch
+-----------------------------------
 
-1. Rename the recipe and update `SRCREV`, `ZUI_VERSION` and the checksum of
-   `zui.tgz`. `ZUI_VERSION` must match the zot Makefile.
-2. Run `bitbake -c update_modules zot` to generate `zot-go-mods.inc` and
-   `zot-licenses.inc`. Add licenses that it reports as unknown to
-   `files/license-hashes.csv`, and run it again.
-3. Update `zot-notices.inc` with the NOTICE, PATENTS and additional license
-   files of the modules.
-4. Update `zot-ui-npm.inc` from `package-lock.json` in project-zot/zui at
-   `ZUI_VERSION`.
+- BitBake 2.8 has no `gomod://` fetcher, so `lib/zotfetch/gomod.py` adds it.
+- There is no `do_update_modules`. Upgrade zot on the wrynose branch first, and
+  copy `zot-go-mods.inc`, `zot-licenses.inc` and `zot-notices.inc`.
+- The SBOM does not list the Go modules and npm packages by package URL. Scan
+  the binaries with `govulncheck -mode=binary`.
 
 License
 -------
 
-The metadata is MIT licensed, see COPYING.MIT.
+The metadata is MIT licensed, see COPYING.MIT. `lib/zotfetch` comes from BitBake and
+is GPL-2.0-only.
