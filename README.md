@@ -40,6 +40,8 @@ Upgrading zot
    `files/license-hashes.csv`, and run it again.
 3. Update `zot-notices.inc` with the NOTICE, PATENTS and additional license
    files of the modules.
+4. Update `zot-ui-npm.inc` from `package-lock.json` in project-zot/zui at
+   `ZUI_VERSION`.
 
 License
 -------
