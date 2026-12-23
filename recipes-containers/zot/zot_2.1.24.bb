@@ -49,7 +49,7 @@ def zot_module_purls(d):
     purls = []
     for uri in d.getVar("SRC_URI").split():
         if uri.startswith("gomod://"):
-            _, host, path, _, _, parm = bb.fetch2.decodeurl(uri)
+            _, host, path, _, _, parm = bb.fetch.decodeurl(uri)
             if parm.get("mod") != "1":
                 purls.append("pkg:golang/%s@%s" % (quote(host + path), quote(parm["version"], safe="")))
     return " ".join(purls)
