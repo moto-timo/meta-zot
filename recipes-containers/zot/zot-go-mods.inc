@@ -433,10 +433,10 @@ SRC_URI += "\
     gomod://go.yaml.in/yaml/v2;version=v2.4.4;sha256sum=1b98a6a498cf255c5f2982d32c74633bc7969770957e98103ac1e14345aa4576 \
     gomod://go.yaml.in/yaml/v3;version=v3.0.6;sha256sum=5ec6b154ced05b5fe8b15aef1287d647a70c9a53f43aa14e42d2bb5aee6cffac \
     gomod://go.yaml.in/yaml/v4;version=v4.0.0-rc.3;sha256sum=d5ca6a029979bc52760f17ed1a9393637a46095b9e0e8f504f1dc5d70ece46ac \
-    gomod://golang.org/x/crypto;version=v0.59.0;sha256sum=b5cff645013a39d6b3348dce3c53eb452de71309f9a6831c5b12b3f8d6caf1d2 \
+    gomod://golang.org/x/crypto;version=v0.60.0;sha256sum=9e6c799df7d9d95a47ca1773ba0d141ca6068059c9169bc79c18fe0e5b5e27a1 \
     gomod://golang.org/x/exp;version=v0.0.0-20261014143641-f0251eb4aa3e;sha256sum=59f56c3ee46a87131794a9ccd90d9f6430702377e76bdeed0b5a726ab0dce59e \
     gomod://golang.org/x/mod;version=v0.43.0;sha256sum=11b3093d75f4fccd371a6f87f8739eb61671b293ad1e8fa1f33ba5d9206fb717 \
-    gomod://golang.org/x/net;version=v0.63.0;sha256sum=e155ed7fbcd5c8b799daca68c0a7bdf31eb793bda052eda207d1faf25863fffc \
+    gomod://golang.org/x/net;version=v0.64.0;sha256sum=d6118fb0b4e314f520d73c7e3eed71f5442cdeeb49e6ef141b8826f95d5080d7 \
     gomod://golang.org/x/oauth2;version=v0.38.0;sha256sum=d5a749d3b9bc1ccaaa21642643771f3164f2f56b0fa024b4fa2fce1ddfa28c90 \
     gomod://golang.org/x/sync;version=v0.25.0;sha256sum=c27da17d7e217dec0c2f8c715e5ce2b92815fa76fc08da13c41a73dd6a67dfe0 \
     gomod://golang.org/x/sys;version=v0.50.0;sha256sum=b115e8a144a7c9d1df3ffb8af20b283e162844b5b624a97ee342955cca69b9e6 \

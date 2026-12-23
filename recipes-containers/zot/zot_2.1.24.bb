@@ -20,6 +20,7 @@ SRC_URI = "\
     https://github.com/project-zot/zui/releases/download/${ZUI_VERSION}/zui.tgz;name=zui;downloadfilename=zui-${ZUI_VERSION}.tgz;subdir=${GO_SRCURI_DESTSUFFIX}pkg/extensions \
     https://raw.githubusercontent.com/project-zot/zui/${ZUI_VERSION}/LICENSE;name=zui-license;downloadfilename=zui-LICENSE-${ZUI_VERSION} \
     file://config.json \
+    file://0001-go.mod-update-golang.org-x-net-to-v0.64.0.patch;patchdir=src/${GO_IMPORT} \
 "
 SRC_URI[zui.sha256sum] = "8b23ed53887ddd8ac93382861da9d142efd6fc0d864648cd11bcd37035ca599b"
 SRC_URI[zui-license.sha256sum] = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"

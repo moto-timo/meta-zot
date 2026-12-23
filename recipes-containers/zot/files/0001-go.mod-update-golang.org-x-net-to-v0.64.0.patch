@@ -1,0 +1,55 @@
+Subject: [PATCH] go.mod: update golang.org/x/net to v0.64.0
+
+Fixes excessive CPU consumption in the IDNA processing of x/net/idna,
+GO-2026-7051. This also updates golang.org/x/crypto to v0.60.0, which
+x/net v0.64.0 requires. Created with "go get golang.org/x/net@v0.64.0".
+
+CVE: CVE-2026-97044
+Upstream-Status: Pending
+
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+---
+diff --git a/go.mod b/go.mod
+index 2ddcc82..f9a75cc 100644
+--- a/go.mod
++++ b/go.mod
+@@ -85,7 +85,7 @@ require (
+ 	github.com/vektah/gqlparser/v2 v2.5.64
+ 	github.com/zitadel/oidc/v3 v3.53.0
+ 	go.etcd.io/bbolt v1.5.0
+-	golang.org/x/crypto v0.59.0
++	golang.org/x/crypto v0.60.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+@@ -538,7 +538,7 @@ require (
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.3 // indirect
+ 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
+ 	golang.org/x/mod v0.43.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+diff --git a/go.sum b/go.sum
+index 6ced7b5..ca7cdc1 100644
+--- a/go.sum
++++ b/go.sum
+@@ -1500,6 +1500,8 @@ golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v
+ golang.org/x/crypto v0.24.0/go.mod h1:Z1PMYSOR5nyMcyAVAIQSKCDwalqy85Aqn1x3Ws4L5DM=
+ golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+ golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e h1:HgI6W1OolKK6tcV74is+rl9SMT0njsHlp0TbQiGXI/A=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e/go.mod h1:DBoxwWhjaW8DJJw/YeM4zpeOKMC1FMXSblsYy+1mFSw=
+@@ -1546,6 +1548,8 @@ golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
+ golang.org/x/net v0.26.0/go.mod h1:5YKkiSynbBIh3p6iOc/vibscux0x38BZDkn8sCUPxHE=
+ golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+ golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
