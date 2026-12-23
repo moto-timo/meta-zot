@@ -36,7 +36,6 @@ require ${BPN}-ui-npm.inc
 GO_IMPORT = "zotregistry.dev/zot/v2"
 GO_INSTALL = "${GO_IMPORT}/cmd/zot ${GO_IMPORT}/cmd/zli"
 
-# Needs Go 1.27, from the wrynose/go branch of meta-lts-mixins.
 inherit go-mod go-mod-update-modules systemd useradd
 
 # NVD uses zotregistry, the CVE List uses project-zot.

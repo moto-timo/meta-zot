@@ -9,8 +9,7 @@ Go toolchain is not allowed to update itself.
 Dependencies
 ------------
 
-- openembedded-core, branch: wrynose
-- meta-lts-mixins, branch: wrynose/go (zot needs Go 1.27)
+- openembedded-core, branch: blacksail
 
 Usage
 -----
